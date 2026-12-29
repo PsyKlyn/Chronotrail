@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d16" />
+  <title>Chronotrail — Your year in motion</title>
+  <link rel="preconnect" href="https://unpkg.com"><link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">C</span><span>chrono<span class="brand-light">trail</span><small>YOUR YEAR IN MOTION</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active"><span>◉</span> Journey overview</button>
+      <button class="nav-item" id="importNav"><span>↥</span> Import timeline</button>
+      <div class="side-bottom"><div class="privacy-icon">♧</div><strong>Your data stays yours</strong><p>Timeline files are processed locally in this browser. Nothing is uploaded to a Chronotrail server.</p><span class="version">CHRONOTRAIL · MVP 0.1</span></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><div class="eyebrow">PERSONAL TRAVEL ARCHIVE</div><h1>Your year in motion<span class="period-dot">.</span></h1></div><div class="top-actions"><select id="yearSelect" aria-label="Select year"><option value="">Select year</option></select><button class="button primary" id="uploadButton">＋ Import JSON</button><input type="file" id="fileInput" accept=".json,application/json" hidden></div></header>
+      <section class="welcome-row"><div><h2 id="welcomeTitle">Every journey tells a story.</h2><p id="statusText">Import your Google Maps Timeline export to begin exploring.</p></div><button class="text-button" id="sampleButton">Explore demo data ↗</button></section>
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-label">PLACES VISITED</div><div class="stat-value" id="placesStat">—</div><div class="stat-note">Unique recorded locations</div></article>
+        <article class="stat-card"><div class="stat-label">JOURNEY POINTS</div><div class="stat-value" id="pointsStat">—</div><div class="stat-note">Recorded route coordinates</div></article>
+        <article class="stat-card"><div class="stat-label">DISTANCE TRAVELLED</div><div class="stat-value" id="distanceStat">—</div><div class="stat-note">Estimated from route points</div></article>
+        <article class="stat-card"><div class="stat-label">ACTIVE MONTHS</div><div class="stat-value" id="monthsStat">—</div><div class="stat-note">Months with recorded activity</div></article>
+      </section>
+      <section class="map-section">
+        <div class="section-heading"><div><div class="eyebrow">GEOGRAPHIC STORY</div><h3>Journey map</h3></div><div class="map-legend"><span><i class="legend-line"></i> Route</span><span><i class="legend-pin"></i> Visited place</span></div></div>
+        <div class="map-wrap"><div id="map"></div><div class="map-empty" id="mapEmpty"><div class="empty-symbol">⌖</div><strong>Your map is waiting</strong><span>Import a timeline or load the demo to see your routes.</span></div><div class="map-attribution">© OpenStreetMap contributors</div></div>
+      </section>
+      <section class="timeline-section">
+        <div class="section-heading timeline-heading"><div><div class="eyebrow">FOLLOW THE FOOTSTEPS</div><h3>Yearly timeline</h3></div><div class="playback"><button id="prevButton" aria-label="Previous month">‹</button><button id="playButton" class="play-button">▶ Play journey</button><button id="nextButton" aria-label="Next month">›</button></div></div>
+        <div class="month-grid" id="monthGrid"></div>
+        <div class="month-detail"><div><span class="eyebrow">CURRENTLY EXPLORING</span><h3 id="monthTitle">January</h3></div><div class="month-summary" id="monthSummary">No activity loaded for this month.</div></div>
+        <div class="activity-list" id="activityList"><div class="activity-empty">Your monthly visits and journeys will appear here.</div></div>
+      </section>
+      <footer>CHRONOTRAIL <span>·</span> A personal atlas of everywhere you've been.</footer>
+    </main>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
