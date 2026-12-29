@@ -1,0 +1,34 @@
+:root{color-scheme:dark;--bg:#090d16;--panel:#101725;--ink:#e9ebf2;--soft:#9aa3b8;--rule:#263047;--route:#9b8cff;--visit:#63d9dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif}
+header,main{max-width:1240px;margin:auto;padding:0 24px}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding-block:16px;border-bottom:1px solid var(--rule)}
+.brand,h1,h2{font-family:Alegreya,Georgia,serif}
+.brand{font-size:24px;font-weight:700}
+.actions,.playback{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--soft)}
+:focus-visible{outline:2px solid var(--visit);outline-offset:2px}
+.main{background:var(--route);border-color:var(--route);color:var(--bg);font-weight:700}
+.link{background:none;border:0;text-decoration:underline}
+h1{font-size:clamp(32px,5vw,52px);font-weight:500;line-height:1.1;margin:36px 0 8px}
+h2{margin:0;font-size:26px}
+p{color:var(--soft);margin:0 0 8px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 32px;margin:20px 0}
+.stats b{color:var(--ink);font-size:24px;margin-right:4px}
+.months{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--rule)}
+.month{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:92px;padding:4px 0;border:0;background:none;color:var(--soft)}
+.month i{width:60%;background:var(--rule)}
+.month.selected{color:var(--ink);font-weight:700}
+.month.selected i{background:var(--route)}
+.playback{margin:12px 0}
+.atlas{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);border:1px solid var(--rule)}
+#map{height:560px;background:var(--panel)}
+.leaflet-tile{filter:invert(1) hue-rotate(190deg) brightness(.85) contrast(.9)}
+.log{height:560px;overflow:auto;padding:18px;border-left:1px solid var(--rule)}
+.log h3{font-size:17px;margin:20px 0 4px;border-bottom:1px solid var(--rule)}
+.entry{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:6px 0;width:100%;text-align:left;border:0;background:none}
+.entry time,.entry small{color:var(--soft)}
+.entry small{display:block}
+footer{color:var(--soft);font-size:15px;padding:24px 0}
+@media(max-width:760px){header,main{padding-inline:14px}.atlas{grid-template-columns:1fr}#map{height:360px}.log{height:auto;max-height:420px;border-left:0;border-top:1px solid var(--rule)}.month{font-size:12px}}

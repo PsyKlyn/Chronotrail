@@ -1,5 +1,7 @@
 # Chronotrail MVP
 
+Reads Android, iPhone and legacy Takeout exports. Android and iPhone paths are tested only on made-up samples.
+
 A dark, local-first Google Maps Timeline JSON visualizer. It supports the current `semanticSegments` structure, legacy `timelineObjects`, and a few generic location-record arrays. The app normalizes supported records, lets users switch years and months, plots route points and visit markers, and plays through the calendar.
 
 ## Run locally
